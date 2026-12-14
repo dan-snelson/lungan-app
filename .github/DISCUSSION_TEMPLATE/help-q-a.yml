@@ -1,0 +1,46 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Thank you** for asking about Lungan!
+
+        Before you post, check the in-app Help (on a Mac, Help → Lungan Help; on iPhone and iPad, the … menu → Help) and the [Support page](https://dan-snelson.github.io/lungan-app/support.html). Many answers about importing, printing, and presenting are already there.
+
+        If the app crashed or behaved incorrectly, please use the [Bug Report](https://github.com/dan-snelson/lungan-app/issues/new/choose) issue form instead.
+
+        **This is a public repository.** Never include personal data, speech text you don't want made public, or screenshots that show your Apple Account, or other identifying details.
+
+  - type: textarea
+    id: question
+    attributes:
+      label: What is your question?
+      description: Describe what you are trying to do and where you are stuck.
+      placeholder: |
+        Example: How do I make a heading print in bold?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Which platform are you using?
+      options:
+        - iPhone
+        - iPad
+        - Mac
+        - Multiple platforms
+    validations:
+      required: true
+
+  - type: input
+    id: app-version
+    attributes:
+      label: Lungan version and build
+      description: Shown in Lungan → About Lungan (macOS) or in Settings → About (iPhone and iPad).
+      placeholder: "e.g. 1.0 (1)"
+
+  - type: textarea
+    id: what-you-tried
+    attributes:
+      label: What have you tried?
+      description: Include Help topics you read or steps you already took.

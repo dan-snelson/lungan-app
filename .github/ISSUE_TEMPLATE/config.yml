@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Lungan Help and Support
+    url: https://dan-snelson.github.io/lungan-app/support.html
+    about: Read the Support page and the in-app Help for answers about importing, printing, and presenting with Lungan before opening an issue.
+  - name: Questions and discussion
+    url: https://github.com/dan-snelson/lungan-app/discussions/categories/help-q-a
+    about: Ask questions and float ideas in GitHub Discussions. Use issues only for bugs and concrete feature requests.

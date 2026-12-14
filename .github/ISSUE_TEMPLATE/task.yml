@@ -1,0 +1,25 @@
+name: Task
+description: A specific piece of work
+title: "[Task]: "
+type: Task
+assignees:
+  - dan-snelson
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What needs doing?
+    validations:
+      required: true
+
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: The condition that closes this issue.
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Anything else
+      description: Links, the relevant line of `plans/build-lungan.md` or `AGENTS.md`, or constraints.

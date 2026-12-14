@@ -1,0 +1,22 @@
+name: Site checks
+
+# Runs the site's checks (scripts/check-site.mjs) on every pull request. The Lungan repository is
+# not next to this one on GitHub's runners, so the comparison of templates/ with it is skipped
+# there, with a note; run the checks on the Mac with both repositories side by side for that.
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: node --version
+      - run: node --test scripts/check-site.test.mjs
