@@ -184,6 +184,38 @@ export function checkSite(root, { appRepo } = {}) {
         problems.push(`${name}: ${src} is ${size.width} x ${size.height}, but the page says ${width} x ${height}`);
       }
     }
+
+    // Pages load the smaller copies in screenshots/web/, never the store screenshots.
+    for (const match of html.matchAll(/<(?:img|source)\b[^>]*>/gi)) {
+      const values = [attr(match[0], 'src'), ...(attr(match[0], 'srcset') ?? '').split(',').map((part) => part.trim().split(/\s+/)[0])];
+      for (const value of values) {
+        if (!value || isExternal(value)) continue;
+        const target = path.posix.normalize(decodeURIComponent(value.split(/[?#]/)[0]));
+        if (target.startsWith('screenshots/') && !target.startsWith('screenshots/web/')) {
+          problems.push(`${name}: ${value} is a store screenshot; load its copy in screenshots/web/`);
+        }
+      }
+    }
+
+    // A dark-mode source must be another picture than its img, or dark mode shows the light one.
+    for (const picture of html.matchAll(/<picture\b[^>]*>([\s\S]*?)<\/picture>/gi)) {
+      const img = picture[1].match(/<img\b[^>]*>/i);
+      const src = img && attr(img[0], 'src');
+      if (!src || isExternal(src)) continue;
+      const imgFile = path.join(root, decodeURIComponent(src));
+      if (!existsSync(imgFile)) continue; // reported as a broken link above
+      const imgBytes = readFileSync(imgFile);
+      for (const source of picture[1].matchAll(/<source\b[^>]*>/gi)) {
+        for (const part of (attr(source[0], 'srcset') ?? '').split(',')) {
+          const value = part.trim().split(/\s+/)[0];
+          if (!value || isExternal(value) || value === src) continue;
+          const file = path.join(root, decodeURIComponent(value));
+          if (existsSync(file) && readFileSync(file).equals(imgBytes)) {
+            problems.push(`${name}: ${value} is the same image as ${src}, so dark mode shows the light picture`);
+          }
+        }
+      }
+    }
   }
 
   // The risk lines, word for word.

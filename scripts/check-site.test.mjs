@@ -11,13 +11,14 @@ import { checkSite, RISK_LINES, USAGE_STRINGS, pngSize, textOf, textsWithClass }
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-function png(width, height) {
+function png(width, height, last = 0) {
   const bytes = Buffer.alloc(33);
   Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]).copy(bytes, 0);
   bytes.writeUInt32BE(13, 8);
   bytes.write('IHDR', 12, 'ascii');
   bytes.writeUInt32BE(width, 16);
   bytes.writeUInt32BE(height, 20);
+  bytes[32] = last; // a different last byte makes a different picture of the same size
   return bytes;
 }
 
@@ -48,7 +49,7 @@ function makeSite(changes = {}) {
     'support.html': layout('<h1 id="support">Support</h1>'),
     'images/icon.png': png(128, 128),
     'screenshots/web/mac/01.png': png(1200, 750),
-    'screenshots/web/mac/01-dark.png': png(1200, 750),
+    'screenshots/web/mac/01-dark.png': png(1200, 750, 1),
     ...changes,
   };
   for (const [name, contents] of Object.entries(files)) {
@@ -167,6 +168,28 @@ test('a web screenshot whose pixels differ from its attributes fails', () => {
 
 test('a dark-mode source whose pixels differ from its img fails', () => {
   assertOneProblem(problemsFor({ 'screenshots/web/mac/01-dark.png': png(1200, 751) }), /01-dark\.png is 1200 x 751, but the page says 1200 x 750/);
+});
+
+test('a dark-mode source that is the same image as its img fails', () => {
+  assertOneProblem(problemsFor({ 'screenshots/web/mac/01-dark.png': png(1200, 750) }), /01-dark\.png is the same image as screenshots\/web\/mac\/01\.png/);
+});
+
+test('a store screenshot loaded by a page fails, in src and in srcset', () => {
+  assertOneProblem(problemsFor({
+    'support.html': layout('<img src="screenshots/mac/01.png" alt="" width="1440" height="900">'),
+    'screenshots/mac/01.png': png(1440, 900),
+  }), /support\.html: screenshots\/mac\/01\.png is a store screenshot/);
+  assertOneProblem(problemsFor({
+    'index.html': layout(GOOD_INDEX.replace('srcset="screenshots/web/mac/01-dark.png"', 'srcset="screenshots/mac/01-dark.png"')),
+    'screenshots/mac/01-dark.png': png(2560, 1600),
+  }), /index\.html: screenshots\/mac\/01-dark\.png is a store screenshot/);
+});
+
+test('a link to a store screenshot is not a page loading it', () => {
+  assert.deepEqual(problemsFor({
+    'support.html': layout('<a href="screenshots/mac/01.png">Full size</a>'),
+    'screenshots/mac/01.png': png(1440, 900),
+  }), []);
 });
 
 test('a web screenshot that is not a PNG fails', () => {
