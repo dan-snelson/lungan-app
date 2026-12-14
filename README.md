@@ -24,7 +24,7 @@ This repository holds the public web site only; the app's source code isn't here
 The site is English only. Check it before you push:
 
 ```sh
-node --test scripts/
+node --test scripts/check-site.test.mjs
 ```
 
 See [LICENSE](LICENSE).
