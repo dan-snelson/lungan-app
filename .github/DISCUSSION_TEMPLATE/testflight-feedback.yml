@@ -1,0 +1,51 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Thank you** for testing the Lungan beta!
+
+        Crashes and screenshots are best sent through TestFlight: on iPhone or iPad, take a screenshot in the app and tap **Share Beta Feedback**; on Mac, choose **Send Beta Feedback** from the TestFlight app.
+
+        If you have a reproducible bug, please use the [Bug Report](https://github.com/dan-snelson/lungan-app/issues/new/choose) issue form instead.
+
+        **This is a public repository.** Never include personal data, speech text you don't want made public, or screenshots that show your Apple Account, or other identifying details.
+
+  - type: input
+    id: build
+    attributes:
+      label: Beta version and build
+      description: Shown in the TestFlight app next to Lungan.
+      placeholder: "e.g. 1.0 (1)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Which platform are you using?
+      options:
+        - iPhone
+        - iPad
+        - Mac
+        - Multiple platforms
+    validations:
+      required: true
+
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Feedback
+      description: What worked well, what felt off, or what was confusing?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: If your feedback is about specific behavior, numbered steps help.
+      placeholder: |
+        1. Import a .docx file
+        2. Open it in Timed scroll
+        3. Tap Faster
+        4. Observe the behavior
