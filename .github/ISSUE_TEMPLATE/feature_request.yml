@@ -1,0 +1,63 @@
+name: Feature Request
+description: Suggest an improvement for Lungan
+title: "[Feature]: "
+labels: ["enhancement"]
+type: Feature
+assignees:
+  - dan-snelson
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Which part of Lungan does this affect most?
+      options:
+        - Library
+        - Import
+        - Editing and the document window
+        - Print and export
+        - Timed scroll
+        - Follow my voice
+        - Outlines and templates
+        - Settings and sync
+        - Platforms
+        - Accessibility
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Which platforms?
+      options:
+        - All platforms
+        - macOS
+        - iPhone
+        - iPad
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Anything else
+      description: Mockups, constraints, or the relevant line of `plans/build-lungan.md` or `AGENTS.md`. Check the spec's "Do not build" list first (no analytics, no network speech service, no audio recording, no transcript history).

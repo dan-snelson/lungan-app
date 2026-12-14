@@ -1,0 +1,77 @@
+name: Bug Report
+description: Something is sideways in Lungan
+title: "[Bug]: "
+labels: ["bug"]
+type: Bug
+assignees:
+  - dan-snelson
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Which platform?
+      options:
+        - macOS
+        - iPhone
+        - iPad
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: OS and Lungan version (build)
+      placeholder: "e.g. iOS 27.2, 1.0 (123)"
+
+  - type: dropdown
+    id: affected-area
+    attributes:
+      label: Which area looks broken?
+      options:
+        - Library window (icon and list views, sort, delete)
+        - Import (.txt, .docx, .rtf)
+        - Document window (Preview, Spoken, Text, inspector)
+        - Editing, undo, length and pace
+        - Print, share, and Export Text
+        - Timed scroll
+        - Follow my voice
+        - Teleprompter text and prompter line
+        - Outlines
+        - Templates and Save Template
+        - Settings and iCloud Sync
+        - Mac menus and keyboard
+        - Accessibility
+        - Help
+        - Other / not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe it without pasting speech text, transcripts, or audio. Those stay private.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Anything else
+      description: Logs, screenshots, workarounds, or the relevant line of `plans/build-lungan.md` or `AGENTS.md`.
