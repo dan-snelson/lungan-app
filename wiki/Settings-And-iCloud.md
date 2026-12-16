@@ -1,0 +1,7 @@
+- Open Settings with ⌘, on a Mac, or the … menu → Settings on iPhone and iPad.
+- Settings holds the default paper size, the default pace for new speeches, and Share Anonymous Usage Data.
+- Your speeches and settings sync through your private iCloud account across your iPhone, iPad, and Mac.
+- Settings → iCloud shows whether iCloud is available and what to do when it isn’t. If you sign in to iCloud while Lungan is open, quit and reopen Lungan to sync your speeches.
+- If you edit the same speech on two devices before they sync, the later save replaces every field of that speech except its id.
+- When iCloud is not available, the library stays on this device until it is. Everything else still works.
+- On iPhone and iPad, Settings → About shows Lungan’s version.

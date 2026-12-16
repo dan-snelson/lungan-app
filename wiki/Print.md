@@ -1,0 +1,7 @@
+- Print opens the system Print panel with the pages Preview shows. On a Mac you can also press ⌘P.
+- The script prints with the title and speaker on the first page and a running header after it.
+- Choose One Column or Two Columns in Print setup, or from the View menu on a Mac. A word-for-word speech starts in two columns and an outline in one. Preview, Spoken, Print, and Export PDF use the same choice, and in one column a column break starts a new page.
+- Endnotes print on their own last page. Turn them off in Print setup.
+- The print size runs from 11 to 18 points. It changes the printed script, not the teleprompter.
+- Export PDF saves the same pages as a file.
+- Export Text saves a .txt file that imports back with the same structure. Its option adds the endnotes.
