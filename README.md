@@ -9,6 +9,7 @@ It's a native app for macOS, iOS, and iPadOS.
 - [Templates](https://dan-snelson.github.io/lungan-app/templates.html) — download a template to write a speech in Lungan's shape
 - [Support](https://dan-snelson.github.io/lungan-app/support.html) — help and contact
 - [Privacy](https://dan-snelson.github.io/lungan-app/privacy.html) — what happens to your data
+- [Join the beta on TestFlight](https://dan-snelson.github.io/lungan-app/testflight.html) — try Lungan before it is released
 
 Lungan is coming soon to Mac, iPhone, and iPad.
 
