@@ -1,0 +1,4 @@
+- Switch between icons and a list with the view control. On a Mac, use View → as Icons (⌘1) or as List (⌘2).
+- Sort By orders the speeches by name, speaker, length, or date modified. Search finds a title or speaker.
+- **Mac:** click to select, then double-click, press Return, or press ⌘↓ to open. **iPhone and iPad:** tap to open.
+- To delete a speech, select it and press Delete, or choose Edit → Delete on a Mac. On iPhone, swipe it in the list. You can also use its context menu (Control-click on a Mac). Lungan asks first.
