@@ -1,0 +1,42 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Thank you** for sharing a speech, an outline, or a way of preparing one!
+
+        Please share only your own words, text that is in the public domain, or short, attributed excerpts. Do not post long passages from copyrighted works.
+
+        If the app crashed or behaved incorrectly, please use the [Bug Report](https://github.com/dan-snelson/lungan-app/issues/new/choose) issue form instead.
+
+        **This is a public repository.** Never include personal data, speech text you don't want made public, or screenshots that show your Apple Account, or other identifying details.
+
+  - type: textarea
+    id: speech
+    attributes:
+      label: What are you sharing?
+      description: An outline, a short excerpt, or how you set a speech up in Lungan.
+    validations:
+      required: true
+
+  - type: input
+    id: source
+    attributes:
+      label: Author and source
+      description: Who wrote it, and where it comes from. Enter "My own" if you wrote it.
+      placeholder: "e.g. Abraham Lincoln, Gettysburg Address"
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: What helped when you delivered it?
+      description: Share the occasion, what worked, or what you would change next time.
+
+  - type: checkboxes
+    id: shareable
+    attributes:
+      label: Before you submit
+      options:
+        - label: This is my own work, is in the public domain, or is a short, attributed excerpt
+          required: true

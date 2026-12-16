@@ -14,7 +14,7 @@ Lungan is coming soon to Mac, iPhone, and iPad.
 
 ## Community and help
 
-- [Discussions](https://github.com/dan-snelson/lungan-app/discussions) — questions, ideas, and TestFlight feedback
+- [Discussions](https://github.com/dan-snelson/lungan-app/discussions) — questions, ideas, speech sharing, and TestFlight feedback
 - [Report a bug](https://github.com/dan-snelson/lungan-app/issues/new/choose)
 
 ## About this repository
