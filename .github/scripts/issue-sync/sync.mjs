@@ -115,8 +115,9 @@ export function sanitizeForPrivate(text) {
 	const t = String(text ?? '').replace(/\r\n?/g, '\n').replace(/lungan-sync:/gi, 'lungan-sync-');
 	return mapOutsideCode(t, (prose) =>
 		prose
-			// No pings: a zero-width space after the @ stops the mention.
-			.replace(/(^|[^\w`@/])@([A-Za-z0-9](?:[A-Za-z0-9-]{0,38})(?:\/[A-Za-z0-9_.-]+)?)/g, `$1@${ZWSP}$2`)
+			// No pings: a zero-width space after the @ stops the mention. `_` counts as before a
+			// mention, since `_@bob_` is italic and still pings (#129).
+			.replace(/(^|[^A-Za-z0-9`@/])@([A-Za-z0-9](?:[A-Za-z0-9-]{0,38})(?:\/[A-Za-z0-9_.-]+)?)/g, `$1@${ZWSP}$2`)
 			// #123 in a public issue means public issue 123, not private issue 123.
 			.replace(/(^|[^\w/&#])#(\d+)\b/g, `$1${PUBLIC_REPO}#$2`),
 	);
@@ -179,7 +180,7 @@ export function buildPrivateBody(issue, base) {
 	const body = [
 		marker('public', `${PUBLIC_REPO}#${number}`),
 		marker('base', JSON.stringify(base)),
-		`> Mirrored from [${PUBLIC_REPO}#${number}](${issue.html_url}) by @${loginOf(issue.user)}.`,
+		`> Mirrored from [${PUBLIC_REPO}#${number}](${issue.html_url}) by @${ZWSP}${loginOf(issue.user)}.`,
 		'> The title and everything below the line are overwritten from the public issue, so discuss in comments. A comment that starts with `/public` is posted on the public issue.',
 		'',
 		'---',
@@ -191,14 +192,14 @@ export function buildPrivateBody(issue, base) {
 
 export function buildPrivateComment(comment) {
 	const text = norm(sanitizeForPrivate(comment.body)) || '_(empty comment)_';
-	return `${marker('public-comment', comment.id)}\n**@${loginOf(comment.user)}** commented on the public issue ([link](${comment.html_url})):\n\n${text}`.slice(0, MAX_BODY);
+	return `${marker('public-comment', comment.id)}\n**@${ZWSP}${loginOf(comment.user)}** commented on the public issue ([link](${comment.html_url})):\n\n${text}`.slice(0, MAX_BODY);
 }
 
 export const buildDeletedPrivateComment = (id) => `${marker('public-comment', id)}\n_This comment was deleted on the public issue._`;
 
 export function buildPublicComment(comment) {
 	const text = norm(sanitizeForPublic(stripPublicCommand(comment.body)));
-	return `${marker('private-comment', comment.id)}\n**Maintainer reply from @${loginOf(comment.user)}**\n\n${text}`.slice(0, MAX_BODY);
+	return `${marker('private-comment', comment.id)}\n**Maintainer reply from @${ZWSP}${loginOf(comment.user)}**\n\n${text}`.slice(0, MAX_BODY);
 }
 
 export const ACK_COMMENT = `${marker('ack')}\nThanks for the report. It has been recorded for Lungan development. Status changes and replies will be posted here.`;
