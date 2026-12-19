@@ -174,6 +174,13 @@ test('sanitizeForPrivate rewrites #N, stops pings and strips markers, but leaves
 	assert.ok(!out.includes('lungan-sync:'));
 });
 
+test('sanitizeForPrivate stops pings in underscore emphasis', () => {
+	const out = S.sanitizeForPrivate('Ask _@bob_ or __@carol__, and mail a_b@example.com.');
+	assert.ok(out.includes('_@\u200bbob_'));
+	assert.ok(out.includes('__@\u200bcarol__'));
+	assert.ok(out.includes('a_b@example.com'));
+});
+
 test('sanitizeForPublic removes private links and defuses #N', () => {
 	const out = S.sanitizeForPublic('Fixed in #153, see https://github.com/dan-snelson/Lungan/pull/153) and dan-snelson/Lungan#9. `#4` stays.');
 	assert.ok(out.includes('`#153`'));
@@ -237,7 +244,8 @@ test('creates the private issue, labels it, credits the reporter and acknowledge
 	assert.deepEqual([...q.labels].sort(), ['bug', 'from-public']);
 	assert.equal(S.readMarker(q.body, 'public'), `${S.PUBLIC_REPO}#${P.number}`);
 	assert.deepEqual(S.readBase(q.body), { s: 'open', l: [] });
-	assert.ok(q.body.includes('by @reporter.'));
+	assert.ok(q.body.includes('by @\u200breporter.'));
+	assert.ok(!q.body.includes('by @reporter'));
 	assert.ok(q.body.includes('It disappears.'));
 	const ack = gh.comments(S.PUBLIC_REPO, P.number);
 	assert.equal(ack.length, 1);
@@ -390,7 +398,8 @@ test('public comments are mirrored, kept up to date and marked deleted', async (
 	let mirrored = gh.comments(S.PRIVATE_REPO, Q().number);
 	assert.equal(mirrored.length, 1);
 	assert.equal(S.readMarker(mirrored[0].body, 'public-comment'), String(c.id));
-	assert.ok(mirrored[0].body.includes('**@alice** commented on the public issue'));
+	assert.ok(mirrored[0].body.includes('**@\u200balice** commented on the public issue'));
+	assert.ok(!mirrored[0].body.includes('**@alice**'));
 	assert.ok(mirrored[0].body.includes('@\u200bbob see dan-snelson/lungan-app#3'));
 
 	c.body = 'Edited text.';
@@ -417,7 +426,8 @@ test('only /public comments cross to the public issue, and they stay in step', a
 	await run();
 	let publicComments = gh.comments(S.PUBLIC_REPO, P.number).filter((c) => S.hasMarker(c.body, 'private-comment'));
 	assert.equal(publicComments.length, 1);
-	assert.ok(publicComments[0].body.includes('Maintainer reply from @dan-snelson'));
+	assert.ok(publicComments[0].body.includes('Maintainer reply from @\u200bdan-snelson'));
+	assert.ok(!publicComments[0].body.includes('from @dan-snelson'));
 	assert.ok(publicComments[0].body.includes('Fixed in build 81'));
 	assert.ok(!publicComments[0].body.includes('dan-snelson/Lungan'));
 	assert.ok(!publicComments[0].body.includes('Internal'));
